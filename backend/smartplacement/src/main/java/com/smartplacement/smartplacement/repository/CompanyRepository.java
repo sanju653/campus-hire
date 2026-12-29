@@ -1,0 +1,20 @@
+package com.smartplacement.smartplacement.repository;
+
+import com.smartplacement.smartplacement.entity.Company;
+import com.smartplacement.smartplacement.entity.Company.VerificationStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface CompanyRepository extends JpaRepository<Company, Long> {
+
+    Optional<Company> findByNameIgnoreCase(String name);
+
+    boolean existsByNameIgnoreCase(String name);
+
+    // Fetch all verified companies (for students to view)
+    List<Company> findByVerificationStatus(VerificationStatus status);
+}

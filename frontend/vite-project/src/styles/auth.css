@@ -1,0 +1,378 @@
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  overflow: hidden;
+  /* Warm champagne + soft lavender spatial background + subtle grid */
+  background-color: #f6f3f9;
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 18% 22%, #fde8d7 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, #ddd6fe 0%, transparent 45%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+}
+
+/* Soft 3D CSS Spheres (like Image 2) */
+.spatial-sphere {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sphere-1 {
+  width: 110px;
+  height: 110px;
+  top: 14%;
+  left: 14%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e9d5ff 65%, #c4b5fd);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.18);
+}
+
+.sphere-2 {
+  width: 140px;
+  height: 140px;
+  bottom: 10%;
+  right: 12%;
+  background: radial-gradient(circle at 30% 30%, #fff7ed, #fed7aa 65%, #fdba74);
+  box-shadow: 0 24px 48px rgba(234, 88, 12, 0.14);
+}
+
+/* Floating 3D-tilted mini glass cards in background (Image 2) */
+.floating-glass-chip {
+  position: absolute;
+  z-index: 0;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  pointer-events: none;
+}
+
+.chip-left {
+  top: 22%;
+  left: 8%;
+  transform: perspective(900px) rotateY(14deg) rotateZ(-6deg);
+}
+
+.chip-right {
+  bottom: 24%;
+  right: 8%;
+  transform: perspective(900px) rotateY(-14deg) rotateZ(5deg);
+}
+
+@media (max-width: 900px) {
+  .floating-glass-chip,
+  .spatial-sphere {
+    display: none;
+  }
+}
+
+/* Outer Frosted Shell */
+.auth-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 24px 26px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 24px 60px rgba(79, 70, 229, 0.12),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9);
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.auth-header h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: #4c1d95;
+  letter-spacing: -0.4px;
+}
+
+.auth-header p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* Peeking Mascot overlapping the inner form card (Image 1) */
+.mascot-stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -18px;
+  pointer-events: none;
+}
+
+/* Inner Clay-Glass Form Card */
+.auth-inner-card {
+  position: relative;
+  z-index: 2;
+  padding: 28px 22px 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 32px rgba(109, 40, 217, 0.08),
+    inset 0 2px 6px rgba(255, 255, 255, 1);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Pill Input with Circular Purple Badge (Image 1) */
+.pill-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 7px;
+  border-radius: 999px;
+  background: #f8f7fc;
+  border: 1px solid rgba(139, 92, 246, 0.16);
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pill-input-group:focus-within {
+  background: #ffffff;
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+}
+
+.pill-input-group.is-invalid {
+  border-color: #ef4444;
+}
+
+.pill-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #a78bfa, #7c3aed);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28);
+}
+
+.pill-input-group input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.pill-input-group input::placeholder {
+  color: #94a3b8;
+}
+
+.password-toggle-btn {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+/* Glowing Pill CTA Button (Image 1 + Image 2) */
+.auth-submit-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(124, 58, 237, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.auth-footer a {
+  color: #7c3aed;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+.auth-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.role-pill {
+  padding: 9px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  background: #f8f7fc;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.role-pill.active {
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+
+@media (max-width: 480px) {
+  .auth-name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* OAuth2 Pill Buttons (Matching Spatial Clay-Glass Theme) */
+.oauth-section {
+  margin-top: 16px;
+}
+
+.oauth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.oauth-divider::before,
+.oauth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(139, 92, 246, 0.16);
+}
+
+.oauth-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.oauth-pill-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  background: #f8f7fc;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    0 6px 16px rgba(109, 40, 217, 0.08),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.oauth-pill-btn:hover {
+  background: #ffffff;
+  border-color: #8b5cf6;
+  color: #4c1d95;
+  box-shadow:
+    0 10px 22px rgba(124, 58, 237, 0.16),
+    inset 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.oauth-icon-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+@media (max-width: 420px) {
+  .oauth-btn-row {
+    grid-template-columns: 1fr;
+  }
+}

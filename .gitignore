@@ -1,0 +1,30 @@
+# IDE / Editor (contains local run configs & secrets!)
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Backend (Maven / Spring Boot)
+target/
+uploads/
+*.log
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Frontend (Node / Vite)
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# OS / Misc
+.DS_Store
+Thumbs.db
